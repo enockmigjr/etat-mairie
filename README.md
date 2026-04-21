@@ -40,8 +40,8 @@ Application web robuste pour la gestion et la digitalisation des actes d'état c
 
 1. **Cloner le dépôt** :
    ```bash
-   git clone https://github.com/votre-user/etat-civil-cotonou.git
-   cd etat-civil-cotonou
+   git clone https://github.com/enockmigjr/etat-mairie.git
+   cd etat-mairie
    ```
 
 2. **Installer les dépendances** :
