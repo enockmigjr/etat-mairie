@@ -1,0 +1,74 @@
+Tâche 3 — Architecture matérielle et logicielle
+Architecture logique
+[Postes des arrondissements]
+        |
+        |  HTTPS / VPN
+        v
+[Firewall / Filtrage / WAF]
+        |
+        v
+[Reverse Proxy Nginx]
+        |
+        v
+[Serveur Application PHP-FPM]
+        |
+        +---------------------> [Stockage fichiers / PDF / scans]
+        |
+        v
+[Serveur MySQL Principal]
+        |
+        +---------------------> [Réplique MySQL / sauvegarde]
+        |
+        v
+[Serveur de supervision / logs / monitoring]
+Architecture physique recommandée
+En production minimale sérieuse
+1 serveur web/app
+1 serveur base de données
+1 serveur de sauvegarde
+onduleur + groupe électrogène
+pare-feu réseau
+switch managé
+stockage central sécurisé pour les PDF et scans
+En production confortable
+2 serveurs applicatifs en haute disponibilité
+1 serveur MySQL principal
+1 réplica MySQL en lecture et secours
+1 stockage partagé chiffré
+1 système de supervision
+Spécifications matérielles conseillées
+Serveur applicatif
+16 à 32 vCPU
+32 à 64 Go RAM
+SSD NVMe
+Ubuntu Server 24.04 LTS
+Nginx + PHP-FPM
+Serveur base de données
+16 vCPU
+16 à 32 Go RAM
+SSD NVMe en RAID 1
+MySQL 8
+sauvegardes quotidiennes + binlog
+Stockage documentaire
+1 To au départ, extensible
+chiffrement au repos
+arborescence par année / type / arrondissement
+Architecture logicielle de déploiement
+
+Déploiement recommandé
+HTTPS obligatoire
+certificat TLS valide
+accès admin réservé au réseau interne ou VPN
+sauvegarde hors site
+rotation des logs
+monitoring des erreurs PHP et SQL
+tests réguliers de restauration
+Stratégie de disponibilité
+
+Pour la mairie, le vrai point sensible n’est pas seulement “ça marche”, mais “ça continue de marcher quand un appareil tombe malade”.
+Donc :
+
+réplica MySQL
+sauvegarde incrémentale
+reprise après sinistre
+possibilité de re-déployer l’application vite fait bien fait, sans improvisation de dernière minute.
