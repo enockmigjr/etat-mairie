@@ -49,17 +49,21 @@ $statusLabels = ['draft' => 'Brouillon', 'validated' => 'Validé', 'rejected' =>
     </div>
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+<div class="charts-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
     <div class="card">
         <div class="card-header"><h3><i class="fas fa-chart-line"></i> Évolution mensuelle</h3></div>
         <div class="card-body">
-            <canvas id="monthlyChart" min-height="300" width="100%"></canvas>
+            <div class="chart-container" style="position:relative;width:100%;">
+                <canvas id="monthlyChart"></canvas>
+            </div>
         </div>
     </div>
     <div class="card">
         <div class="card-header"><h3><i class="fas fa-chart-doughnut"></i> Répartition par type</h3></div>
         <div class="card-body">
-            <canvas id="typeChart" min-height="300" width="100%"></canvas>
+            <div class="chart-container" style="position:relative;width:100%;">
+                <canvas id="typeChart"></canvas>
+            </div>
         </div>
     </div>
 </div>

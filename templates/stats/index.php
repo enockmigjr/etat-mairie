@@ -20,7 +20,7 @@
 <?php endif; ?>
 
 <div class="card"><div class="card-header"><h3><i class="fas fa-chart-bar"></i> Évolution mensuelle</h3></div><div class="card-body">
-<canvas id="statsMonthlyChart" height="300"></canvas></div></div>
+<div class="chart-container" style="position:relative;width:100%;"><canvas id="statsMonthlyChart"></canvas></div></div></div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
