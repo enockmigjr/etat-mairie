@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Fichier : src/Models/Arrondissement.php
+ * Description : Arrondissement.php gère les arrondissements
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Models;

@@ -997,7 +997,7 @@ textarea.form-control {
 }
 
 .error-page h1 {
-    font-size: 72px;
+    font-size: 32px;
     color: var(--color-primary);
 }
 

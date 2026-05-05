@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Fichier : src/Core/Controller.php
+ * Description : Controller.php gère les contrôleurs
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Core;

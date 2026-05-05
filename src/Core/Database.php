@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Fichier : src/Core/Database.php
+ * Description : Database.php gère la connexion à la base de données
+ * ---------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Core;

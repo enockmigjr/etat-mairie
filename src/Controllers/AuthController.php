@@ -1,4 +1,9 @@
 <?php
+/**
+ * Fichier : src/Controllers/AuthController.php
+ * Description : AuthController.php gère l'authentification des utilisateurs
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 namespace App\Controllers;
 

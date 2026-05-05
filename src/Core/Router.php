@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Fichier : src/Core/Router.php
+ * Description : Router.php gère le routage des requêtes vers les contrôleurs
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Core;
@@ -7,7 +12,6 @@ namespace App\Core;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\RoleMiddleware;
 use App\Middleware\CsrfMiddleware;
-use App\Middleware\ArrondissementMiddleware;
 
 /**
  * Routeur simple — résolution des URL vers les contrôleurs
@@ -59,8 +63,10 @@ class Router
         }
 
         // Route non trouvée
+        $httpCode = 404;
+        $errorDetail = "Aucune route ne correspond à : {$method} {$uri}";
         http_response_code(404);
-        require ROOT_PATH . '/templates/errors/404.php';
+        require ROOT_PATH . '/templates/errors/error.php';
     }
 
     /**

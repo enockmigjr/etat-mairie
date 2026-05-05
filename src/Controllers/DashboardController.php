@@ -1,4 +1,9 @@
 <?php
+/**
+ * Fichier : src/Controllers/DashboardController.php
+ * Description : DashboardController.php gère le tableau de bord
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 namespace App\Controllers;
 

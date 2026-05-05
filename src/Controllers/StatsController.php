@@ -1,4 +1,9 @@
 <?php
+/**
+ * Fichier : src/Controllers/StatsController.php
+ * Description : StatsController.php gère les statistiques
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 namespace App\Controllers;
 

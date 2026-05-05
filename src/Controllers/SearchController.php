@@ -1,4 +1,9 @@
 <?php
+/**
+ * Fichier : src/Controllers/SearchController.php
+ * Description : SearchController.php gère la recherche des actes
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 namespace App\Controllers;
 
@@ -9,8 +14,8 @@ class SearchController extends Controller
 {
     public function index(): void
     {
-        $query = $_GET['q'] ?? '';
-        $type = $_GET['type'] ?? null;
+        $query = trim($_GET['q'] ?? '');
+        $type = !empty($_GET['type']) ? $_GET['type'] : null;
         $results = [];
 
         if (!empty($query)) {

@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Fichier : src/Models/Person.php
+ * Description : Person.php gère les personnes
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Models;
@@ -32,14 +36,14 @@ class Person extends BaseModel
     /**
      * Créer ou mettre à jour une personne
      */
-    public function createOrUpdate(array $data): int
+    public function createOrUpdate(array $data): string
     {
         // Chercher par NPI ou identité nationale d'abord
         if (!empty($data['npi'])) {
             $existing = $this->findByNpi($data['npi']);
             if ($existing) {
-                $this->update((int)$existing['id'], $data);
-                return (int)$existing['id'];
+                $this->update($existing['id'], $data);
+                return $existing['id'];
             }
         }
 

@@ -1,4 +1,9 @@
 <?php
+/**
+ * Fichier : src/Controllers/BirthController.php
+ * Description : BirthController.php gère les actes de naissance
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 namespace App\Controllers;
 
@@ -26,19 +31,28 @@ class BirthController extends Controller
         $page = max(1, (int)($_GET['page'] ?? 1));
         $perPage = $this->config['items_per_page'] ?? 20;
         $arrondId = $this->getCurrentArrondissementId();
-        $status = $_GET['status'] ?? null;
-        $search = $_GET['search'] ?? null;
-        $dateFrom = $_GET['date_from'] ?? null;
-        $dateTo = $_GET['date_to'] ?? null;
+        $status = !empty($_GET['status']) ? $_GET['status'] : null;
+        $search = !empty($_GET['search']) ? $_GET['search'] : null;
+        $dateFrom = !empty($_GET['date_from']) ? $_GET['date_from'] : null;
+        $dateTo = !empty($_GET['date_to']) ? $_GET['date_to'] : null;
 
         $total = $this->recordModel->countFiltered('birth', $arrondId, $status, $search, $dateFrom, $dateTo);
         $pagination = $this->paginate($total, $page, $perPage);
         $records = $this->recordModel->findPaginated('birth', $perPage, $pagination['offset'], $arrondId, $status, $search, $dateFrom, $dateTo);
 
+        // Construire le query string pour la pagination
+        $queryParams = array_filter([
+            'status' => $status,
+            'search' => $search,
+            'date_from' => $dateFrom,
+            'date_to' => $dateTo,
+        ], fn($v) => $v !== null && $v !== '');
+
         $this->render('births/index', [
             'records' => $records,
             'pagination' => $pagination,
             'filters' => compact('status', 'search', 'dateFrom', 'dateTo'),
+            'queryString' => http_build_query($queryParams),
             'pageTitle' => 'Actes de Naissance',
         ]);
     }

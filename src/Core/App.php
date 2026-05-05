@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Fichier : src/Core/App.php
+ * Description : App.php gère l'application
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Core;
@@ -68,19 +72,28 @@ class App
                 'trace' => $e->getTraceAsString(),
             ]);
 
-            if ($this->config['debug']) {
-                echo '<h1>Erreur</h1>';
-                echo '<p>' . htmlspecialchars($e->getMessage()) . '</p>';
-                echo '<pre>' . htmlspecialchars($e->getTraceAsString()) . '</pre>';
-            } else {
-                http_response_code(500);
-                echo '<h1>Erreur interne du serveur</h1>';
-                echo '<p>Une erreur est survenue. Veuillez réessayer plus tard.</p>';
+            // Nettoyer les buffers de sortie
+            while (ob_get_level() > 0) {
+                ob_end_clean();
             }
+
+            // Déterminer le code HTTP
+            $httpCode = 500;
+            if ($e instanceof HttpException) {
+                $httpCode = $e->getHttpCode();
+            }
+
+            http_response_code($httpCode);
+
+            // Préparer le détail pour le mode debug
+            $errorDetail = $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine();
+
+            // Charger la page d'erreur unifiée
+            require ROOT_PATH . '/templates/errors/error.php';
         }
     }
 
-    public function getConfig(string $key = null): mixed
+    public function getConfig(?string $key = null): mixed
     {
         if ($key === null) {
             return $this->config;

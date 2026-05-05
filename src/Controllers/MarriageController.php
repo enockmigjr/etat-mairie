@@ -1,4 +1,9 @@
 <?php
+/**
+ * Fichier : src/Controllers/MarriageController.php
+ * Description : MarriageController.php gère les actes de mariage
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 namespace App\Controllers;
 
@@ -26,17 +31,24 @@ class MarriageController extends Controller
         $page = max(1, (int)($_GET['page'] ?? 1));
         $perPage = $this->config['items_per_page'] ?? 20;
         $arrondId = $this->getCurrentArrondissementId();
-        $status = $_GET['status'] ?? null;
-        $search = $_GET['search'] ?? null;
+        $status = !empty($_GET['status']) ? $_GET['status'] : null;
+        $search = !empty($_GET['search']) ? $_GET['search'] : null;
 
         $total = $this->recordModel->countFiltered('marriage', $arrondId, $status, $search);
         $pagination = $this->paginate($total, $page, $perPage);
         $records = $this->recordModel->findPaginated('marriage', $perPage, $pagination['offset'], $arrondId, $status, $search);
 
+        // Construire le query string pour la pagination
+        $queryParams = array_filter([
+            'status' => $status,
+            'search' => $search,
+        ], fn($v) => $v !== null && $v !== '');
+
         $this->render('marriages/index', [
             'records' => $records,
             'pagination' => $pagination,
             'filters' => compact('status', 'search'),
+            'queryString' => http_build_query($queryParams),
             'pageTitle' => 'Actes de Mariage',
         ]);
     }

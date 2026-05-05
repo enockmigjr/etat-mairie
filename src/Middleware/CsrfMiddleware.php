@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Fichier : src/Middleware/CsrfMiddleware.php
+ * Description : CsrfMiddleware.php gère le CSRF
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Middleware;

@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Fichier : src/Services/AuthService.php
+ * Description : AuthService.php gère l'authentification
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Services;

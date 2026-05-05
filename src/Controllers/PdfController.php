@@ -1,4 +1,9 @@
 <?php
+/**
+ * Fichier : src/Controllers/PdfController.php
+ * Description : PdfController.php gère la génération des PDF
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 namespace App\Controllers;
 

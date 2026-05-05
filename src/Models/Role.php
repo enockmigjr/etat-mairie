@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Fichier : src/Models/Role.php
+ * Description : Role.php gère les rôles
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Models;

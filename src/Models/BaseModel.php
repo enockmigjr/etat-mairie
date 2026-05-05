@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Fichier : src/Models/BaseModel.php
+ * Description : BaseModel.php gère le modèle de base
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Models;

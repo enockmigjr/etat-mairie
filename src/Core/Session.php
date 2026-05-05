@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Fichier : src/Core/Session.php
+ * Description : Session.php gère les sessions
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Core;

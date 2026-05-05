@@ -1,4 +1,9 @@
 <?php
+/**
+ * Fichier : src/Services/StatsService.php
+ * Description : StatsService.php gère les statistiques
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 namespace App\Services;
 

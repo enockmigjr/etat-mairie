@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Fichier : src/Models/CivilRecord.php
+ * Description : CivilRecord.php gère les actes civils
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Models;

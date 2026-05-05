@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Fichier : src/Services/AuditService.php
+ * Description : AuditService.php gère le journal d'audit
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Services;

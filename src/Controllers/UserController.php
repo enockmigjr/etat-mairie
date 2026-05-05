@@ -1,4 +1,9 @@
 <?php
+/**
+ * Fichier : src/Controllers/UserController.php
+ * Description : UserController.php gère les utilisateurs
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 namespace App\Controllers;
 
@@ -23,8 +28,8 @@ class UserController extends Controller
     {
         $page = max(1, (int)($_GET['page'] ?? 1));
         $perPage = $this->config['items_per_page'] ?? 20;
-        $arrondId = $_GET['arrondissement_id'] ?? null;
-        $roleCode = $_GET['role'] ?? null;
+        $arrondId = !empty($_GET['arrondissement_id']) ? $_GET['arrondissement_id'] : null;
+        $roleCode = !empty($_GET['role']) ? $_GET['role'] : null;
 
         $total = $this->userModel->countFiltered($arrondId, $roleCode);
         $pagination = $this->paginate($total, $page, $perPage);
@@ -34,10 +39,17 @@ class UserController extends Controller
         $arrondissements = $arrondModel->getAllActive();
         $roles = (new Role())->getAll();
 
+        // Construire le query string pour la pagination
+        $queryParams = array_filter([
+            'arrondissement_id' => $arrondId,
+            'role' => $roleCode,
+        ], fn($v) => $v !== null && $v !== '');
+
         $this->render('users/index', [
             'users' => $users, 'pagination' => $pagination,
             'arrondissements' => $arrondissements, 'roles' => $roles,
             'filters' => compact('arrondId', 'roleCode'),
+            'queryString' => http_build_query($queryParams),
             'pageTitle' => 'Gestion des Utilisateurs',
         ]);
     }

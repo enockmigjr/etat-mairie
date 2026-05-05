@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Fichier : src/Models/AuditLog.php
+ * Description : AuditLog.php gère le journal d'audit
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Models;
@@ -14,7 +18,7 @@ class AuditLog extends BaseModel
     public function findPaginated(
         int $limit,
         int $offset,
-        ?int $userId = null,
+        ?string $userId = null,
         ?string $action = null,
         ?string $entityType = null,
         ?string $dateFrom = null,
@@ -64,7 +68,7 @@ class AuditLog extends BaseModel
      * Compter avec filtres
      */
     public function countFiltered(
-        ?int $userId = null,
+        ?string $userId = null,
         ?string $action = null,
         ?string $entityType = null,
         ?string $dateFrom = null,

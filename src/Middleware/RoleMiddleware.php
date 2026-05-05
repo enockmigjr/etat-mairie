@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Fichier : src/Middleware/RoleMiddleware.php
+ * Description : RoleMiddleware.php gère les rôles
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Middleware;

@@ -1,4 +1,9 @@
 <?php
+/**
+ * Fichier : src/Controllers/DeathController.php
+ * Description : DeathController.php gère les actes de décès
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 namespace App\Controllers;
 
@@ -26,16 +31,23 @@ class DeathController extends Controller
         $page = max(1, (int)($_GET['page'] ?? 1));
         $perPage = $this->config['items_per_page'] ?? 20;
         $arrondId = $this->getCurrentArrondissementId();
-        $status = $_GET['status'] ?? null;
-        $search = $_GET['search'] ?? null;
+        $status = !empty($_GET['status']) ? $_GET['status'] : null;
+        $search = !empty($_GET['search']) ? $_GET['search'] : null;
 
         $total = $this->recordModel->countFiltered('death', $arrondId, $status, $search);
         $pagination = $this->paginate($total, $page, $perPage);
         $records = $this->recordModel->findPaginated('death', $perPage, $pagination['offset'], $arrondId, $status, $search);
 
+        // Construire le query string pour la pagination
+        $queryParams = array_filter([
+            'status' => $status,
+            'search' => $search,
+        ], fn($v) => $v !== null && $v !== '');
+
         $this->render('deaths/index', [
             'records' => $records, 'pagination' => $pagination,
             'filters' => compact('status', 'search'),
+            'queryString' => http_build_query($queryParams),
             'pageTitle' => 'Actes de Décès',
         ]);
     }

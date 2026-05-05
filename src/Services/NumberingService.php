@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Fichier : src/Services/NumberingService.php
+ * Description : NumberingService.php gère la numérotation des actes
+ * --------------------------------------------------
+ */
 declare(strict_types=1);
 
 namespace App\Services;
